@@ -52,25 +52,43 @@
             margin-bottom: 30px;
             position: relative;
             animation: float 4s ease-in-out infinite;
-        }
-
-        .logo-wrapper img {
             width: 220px;
             height: 220px;
+            margin-left: auto;
+            margin-right: auto;
             border-radius: 50%;
-            object-fit: cover;
-            box-shadow: 
-                0 0 40px rgba(180, 150, 100, 0.25), 
-                0 10px 35px rgba(0,0,0,0.4);
-            border: 3px solid rgba(180, 150, 100, 0.3);
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 3px solid rgba(212, 184, 150, 0.4);
+            box-shadow: 0 0 40px rgba(180, 150, 100, 0.25), 0 10px 35px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
 
-        .logo-wrapper img:hover {
+        .logo-wrapper:hover {
             transform: scale(1.05);
-            box-shadow: 
-                0 0 55px rgba(180, 150, 100, 0.4), 
-                0 15px 45px rgba(0,0,0,0.5);
+            box-shadow: 0 0 55px rgba(180, 150, 100, 0.4), 0 15px 45px rgba(0,0,0,0.6);
+            border-color: rgba(212, 184, 150, 0.7);
+        }
+
+        .logo-wrapper svg {
+            width: 130px;
+            height: 130px;
+            fill: none;
+            stroke: #d4b896;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 20px rgba(212, 184, 150, 0.6));
+            transition: all 0.3s ease;
+        }
+
+        .logo-wrapper:hover svg {
+            stroke: #f0d078;
+            filter: drop-shadow(0 0 30px rgba(240, 208, 120, 0.8));
         }
 
         .domain-name {
@@ -169,17 +187,36 @@
             .tagline {
                 font-size: 1rem;
             }
-            .logo-wrapper img {
+            .logo-wrapper {
                 width: 160px;
                 height: 160px;
+            }
+            .logo-wrapper svg {
+                width: 90px;
+                height: 90px;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- شعار الأسد بتصميم SVG احترافي (لا يحتاج ملف خارجي) -->
         <div class="logo-wrapper">
-            <img src="lion-2.jpg" alt="شعار lion.ly">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- عرف الأسد (الشعر حول الرأس) -->
+                <path d="M50 10 C60 5, 80 8, 85 25 C88 32, 82 45, 78 50 C85 52, 95 45, 98 55 C99 60, 92 70, 85 72 C82 78, 78 90, 65 92 C62 93, 58 88, 55 85 C52 88, 48 93, 45 92 C38 90, 35 78, 33 72 C25 70, 18 60, 17 55 C16 45, 28 52, 35 50 C30 45, 24 32, 27 25 C32 8, 52 5, 60 10 Z" fill="none" />
+                <!-- الوجه -->
+                <ellipse cx="50" cy="62" rx="28" ry="22" fill="none" />
+                <!-- العينين -->
+                <circle cx="40" cy="55" r="4" fill="#d4b896" stroke="none" />
+                <circle cx="60" cy="55" r="4" fill="#d4b896" stroke="none" />
+                <!-- الأنف -->
+                <path d="M47 65 L53 65 L50 70 Z" fill="none" />
+                <!-- الفم -->
+                <path d="M44 74 Q50 80, 56 74" fill="none" />
+                <!-- الذقن -->
+                <path d="M46 80 Q50 86, 54 80" fill="none" />
+            </svg>
         </div>
 
         <h1 class="domain-name">lion.ly</h1>
